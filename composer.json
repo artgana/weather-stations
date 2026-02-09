@@ -8,18 +8,36 @@
         "johnpbloch/wordpress-core-installer": "^2.0",
         "johnpbloch/wordpress": "^6.7",
         "wpackagist-plugin/classic-editor": "^1.6",
-        "wpackagist-plugin/disable-comments": "^2.4"
+        "automattic/underscores": "dev-master"
     },
     "extra": {
         "wordpress-install-dir": "wp",
         "installer-paths": {
-            "wp/wp-content/plugins/{$name}/": ["type:wordpress-plugin"]
+            "wp/wp-content/plugins/{$name}/": [
+                "type:wordpress-plugin"
+            ],
+            "wp/wp-content/themes/{$name}/": [
+                "type:wordpress-theme"
+            ]
         }
     },
     "repositories": [
         {
             "type": "composer",
             "url": "https://wpackagist.org"
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "automattic/underscores",
+                "version": "dev-master",
+                "source": {
+                    "url": "https://github.com/automattic/_s",
+                    "type": "git",
+                    "reference": "master"
+                },
+                "type": "wordpress-theme"
+            }
         }
     ],
     "config": {
@@ -29,8 +47,7 @@
         }
     },
     "scripts": {
-        "post-create-project-cmd": [
-        ],
+        "post-create-project-cmd": [],
         "post-install-cmd": [
             "echo 'install'",
             "echo 'Removing default plugins and themes...'",
