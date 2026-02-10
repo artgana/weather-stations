@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 
 class Weather_Station_Plugin
 {
-	const WEATHER_API_KEY = '7a29730ad1e6bd6569ef13a0a9542f6e'; // Replace it with a real API key
+	const WEATHER_API_KEY = '12345678'; // Replace it with a real API key
 	const WEATHER_CACHE_DURATION = 86400; // 24 hours
 
 	/**

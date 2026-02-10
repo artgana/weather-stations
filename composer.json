@@ -1,74 +1,81 @@
 {
-    "name": "igor-gana/wordpress-test-project",
-    "description": "Installing WordPress project using Composer",
-    "version": "1.0.0",
-    "license": "proprietary",
-    "author": "Igor Gana",
-    "require": {
-        "johnpbloch/wordpress-core-installer": "^2.0",
-        "johnpbloch/wordpress": "^6.7",
-        "wpackagist-plugin/classic-editor": "^1.6",
-        "automattic/underscores": "dev-master"
-    },
-    "extra": {
-        "wordpress-install-dir": "wp",
-        "installer-paths": {
-            "wp/wp-content/plugins/{$name}/": [
-                "type:wordpress-plugin"
-            ],
-            "wp/wp-content/themes/{$name}/": [
-                "type:wordpress-theme"
-            ]
-        }
-    },
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://wpackagist.org"
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "automattic/underscores",
-                "version": "dev-master",
-                "source": {
-                    "url": "https://github.com/automattic/_s",
-                    "type": "git",
-                    "reference": "master"
-                },
-                "type": "wordpress-theme"
-            }
-        }
-    ],
-    "config": {
-        "allow-plugins": {
-            "composer/installers": true,
-            "johnpbloch/wordpress-core-installer": true
-        }
-    },
-    "scripts": {
-        "post-create-project-cmd": [],
-        "post-install-cmd": [
-            "echo 'install'",
-            "echo 'Removing default plugins and themes...'",
-            "rm -f wp/wp-content/plugins/hello.php",
-            "rm -rf wp/wp-content/plugins/akismet",
-            "rm -rf wp/wp-content/themes/twentytwentytwo",
-            "rm -rf wp/wp-content/themes/twentytwentythree",
-            "rm -rf wp/wp-content/themes/twentytwentyfour",
-            "echo 'Copying custom plugin...'",
-            "cp -rf plugins/weather-stations wp/wp-content/plugins/"
-        ],
-        "post-update-cmd": [
-            "echo 'update'",
-            "echo 'Removing default plugins and themes...'",
-            "rm -f wp/wp-content/plugins/hello.php",
-            "rm -rf wp/wp-content/plugins/akismet",
-            "rm -rf wp/wp-content/themes/twentytwentytwo",
-            "rm -rf wp/wp-content/themes/twentytwentythree",
-            "rm -rf wp/wp-content/themes/twentytwentyfour",
-            "echo 'Copying custom plugin...'",
-            "cp -rf plugins/weather-stations wp/wp-content/plugins/"
-        ]
-    }
+	"name": "igor-gana/wordpress-test-project",
+	"description": "Installing WordPress project using Composer",
+	"version": "1.0.0",
+	"license": "proprietary",
+	"author": "Igor Gana",
+	"require": {
+		"johnpbloch/wordpress-core-installer": "^2.0",
+		"johnpbloch/wordpress": "^6.7",
+		"wpackagist-plugin/classic-editor": "^1.6",
+		"automattic/underscores": "dev-master"
+	},
+	"extra": {
+		"wordpress-install-dir": "wp",
+		"installer-paths": {
+			"wp/wp-content/plugins/{$name}/": [
+				"type:wordpress-plugin"
+			],
+			"wp/wp-content/themes/{$name}/": [
+				"type:wordpress-theme"
+			]
+		}
+	},
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://wpackagist.org"
+		},
+		{
+			"type": "package",
+			"package": {
+				"name": "automattic/underscores",
+				"version": "dev-master",
+				"source": {
+					"url": "https://github.com/automattic/_s",
+					"type": "git",
+					"reference": "master"
+				},
+				"type": "wordpress-theme",
+				"require": {
+					"composer/installers": "~1.0 || ~2.0"
+				},
+				"dist": {
+					"url": "https://github.com/automattic/_s/archive/refs/heads/master.zip",
+					"type": "zip"
+				}
+			}
+		}
+	],
+	"config": {
+		"allow-plugins": {
+			"composer/installers": true,
+			"johnpbloch/wordpress-core-installer": true
+		}
+	},
+	"scripts": {
+		"post-create-project-cmd": [],
+		"post-install-cmd": [
+			"echo 'install'",
+			"echo 'Removing default plugins and themes...'",
+			"rm -f wp/wp-content/plugins/hello.php",
+			"rm -rf wp/wp-content/plugins/akismet",
+			"rm -rf wp/wp-content/themes/twentytwentytwo",
+			"rm -rf wp/wp-content/themes/twentytwentythree",
+			"rm -rf wp/wp-content/themes/twentytwentyfour",
+			"echo 'Copying custom plugin...'",
+			"cp -rf plugins/weather-stations wp/wp-content/plugins/"
+		],
+		"post-update-cmd": [
+			"echo 'update'",
+			"echo 'Removing default plugins and themes...'",
+			"rm -f wp/wp-content/plugins/hello.php",
+			"rm -rf wp/wp-content/plugins/akismet",
+			"rm -rf wp/wp-content/themes/twentytwentytwo",
+			"rm -rf wp/wp-content/themes/twentytwentythree",
+			"rm -rf wp/wp-content/themes/twentytwentyfour",
+			"echo 'Copying custom plugin...'",
+			"cp -rf plugins/weather-stations wp/wp-content/plugins/"
+		]
+	}
 }
